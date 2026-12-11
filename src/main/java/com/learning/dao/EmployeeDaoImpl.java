@@ -1,0 +1,92 @@
+package com.learning.dao;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.List;
+
+import com.learning.entity.Employee;
+
+public class EmployeeDaoImpl implements EmployeeDao {
+	private static Connection connection;
+	
+	public static final String  INSERT_QUERY = "INSERT INTO EMPLOYEE (ID,NAME,GANDER,SALERY) VALUES(%d,'%s','%s',%d )";
+	public static final String  UPDATE_QUERY = "UPDATE EMPLOYEE SET NAME = '%s', SALERY =%d  WHERE ID = %d ";
+	public static final String  DELETE_QUERY = "DELETE FROM EMPLOYEE WHERE ID = %d ";
+	
+	static {
+	try {
+		 connection= DriverManager.getConnection("jdbc:mysql://localhost:3306/ducat","root","root");
+	} catch (SQLException e) {
+		e.printStackTrace();
+		
+	}
+	
+}
+	@Override
+	public void saveEmployee(Employee employee) {
+		
+		try(Statement statemenet = connection.createStatement()) {
+			
+			//statemenet.executeUpdate("insert into employee(id, name, gander, selary) values(12,'virat','male',5000)");
+			//statemenet.executeUpdate("insert into employee(id, name, gander, selary) values(" + employee.getId() + ", '" + employee.getName() + "', '" + employee.getGander() + "', " + employee.getSalery() + ")");
+			
+			statemenet.executeUpdate(String.format(INSERT_QUERY, employee.getId(),employee.getName(),employee.getGander(),employee.getSalery()));
+	
+			//System.err.println("\"insert into employee(id, name, gander, selary) values(\" + employee.getId() + \", '\" + employee.getName() + \"', '\" + employee.getGander() + \"', \" + employee.getSalery() + \")\"");
+			
+			System.out.println(String.format(INSERT_QUERY, employee.getId(),employee.getName(),employee.getGander(),employee.getSalery()));
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+	}
+
+	@Override
+	public void updateEmployee(Employee employee) throws SQLException {
+		Statement statemenet = connection.createStatement();
+		
+		statemenet.executeUpdate(String.format(UPDATE_QUERY,employee.getName(),employee.getSalery(), employee.getId()));
+		
+		System.out.println(String.format(UPDATE_QUERY,employee.getName(),employee.getSalery(), employee.getId()));
+	
+		
+		
+	}
+
+	@Override
+	public void deleteEmployee(int id) {
+		
+			try(Statement statemenet = connection.createStatement()) {
+			statemenet.executeUpdate(String.format(DELETE_QUERY, id));
+			System.out.println(String.format(DELETE_QUERY, id));
+			
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		
+		}
+
+	@Override
+	public Employee getEmployeeById(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void printlAllEmployee() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public List<Employee> getAllEmloyee() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	
+
+}
