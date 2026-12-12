@@ -29,7 +29,10 @@ public class Main {
 				EmployeeDao edao = new EmployeeDaoImpl();
 				//edao.saveEmployee(e);
 				//edao.updateEmployee(e);
-				edao.deleteEmployee(13);
+				//edao.deleteEmployee(13);
+				//edao.printlAllEmployee();
+				
+				System.err.println(edao.getEmployeeById(10));
 				
 			System.out.println("Contes..............?");
 	}

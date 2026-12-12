@@ -2,6 +2,7 @@ package com.learning.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
@@ -69,22 +70,40 @@ public class EmployeeDaoImpl implements EmployeeDao {
 		
 		}
 
-	@Override
-	public Employee getEmployeeById(int id) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
 
 	@Override
-	public void printlAllEmployee() {
-		// TODO Auto-generated method stub
+	public void printlAllEmployee()throws SQLException {
 		
+	Statement statemenet = connection.createStatement();
+	 ResultSet resultset = statemenet.executeQuery("SELECT * FROM DUCAT.EMPLOYEE");
+	 System.err.println("SELECT * FROM DUCAT.EMPLOYEE");
+	 while(resultset.next()) {
+		 
+		 System.out.println("id = "+resultset.getInt(1)+"\tName = "+resultset.getString(2)+"\tGander = "+resultset.getString(3)+"\tSalery = "+resultset.getInt(4));
+	 }
+	 
 	}
 
 	@Override
 	public List<Employee> getAllEmloyee() {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public Employee getEmployeeById(int id) throws SQLException {
+		Statement statemenet = connection.createStatement();
+		 ResultSet resultset = statemenet.executeQuery("SELECT * FROM DUCAT.EMPLOYEE WHERE ID = "+id);
+		 System.err.println("SELECT * FROM DUCAT.EMPLOYEE WHERE ID = "+id);
+		 Employee e = new  Employee();
+		 resultset.next();
+		 e.setId(resultset.getInt(1));
+		 e.setName(resultset.getString(2));
+		 e.setGander(resultset.getString(3));
+		 e.setSalery(resultset.getInt(4));
+		
+		return e;
 	}
 	
 	
