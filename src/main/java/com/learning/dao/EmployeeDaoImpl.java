@@ -2,6 +2,7 @@ package com.learning.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -12,7 +13,7 @@ import com.learning.entity.Employee;
 public class EmployeeDaoImpl implements EmployeeDao {
 	private static Connection connection;
 	
-	public static final String  INSERT_QUERY = "INSERT INTO EMPLOYEE (ID,NAME,GANDER,SALERY) VALUES(%d,'%s','%s',%d )";
+	public static final String  INSERT_QUERY = "INSERT INTO EMPLOYEE (ID,NAME,GANDER,SALERY) VALUES(?,?,?,?)";
 	public static final String  UPDATE_QUERY = "UPDATE EMPLOYEE SET NAME = '%s', SALERY =%d  WHERE ID = %d ";
 	public static final String  DELETE_QUERY = "DELETE FROM EMPLOYEE WHERE ID = %d ";
 	
@@ -28,16 +29,18 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	@Override
 	public void saveEmployee(Employee employee) {
 		
-		try(Statement statemenet = connection.createStatement()) {
+		try(PreparedStatement ps = connection.prepareStatement(INSERT_QUERY)) {
 			
 			//statemenet.executeUpdate("insert into employee(id, name, gander, selary) values(12,'virat','male',5000)");
 			//statemenet.executeUpdate("insert into employee(id, name, gander, selary) values(" + employee.getId() + ", '" + employee.getName() + "', '" + employee.getGander() + "', " + employee.getSalery() + ")");
 			
-			statemenet.executeUpdate(String.format(INSERT_QUERY, employee.getId(),employee.getName(),employee.getGander(),employee.getSalery()));
-	
 			//System.err.println("\"insert into employee(id, name, gander, selary) values(\" + employee.getId() + \", '\" + employee.getName() + \"', '\" + employee.getGander() + \"', \" + employee.getSalery() + \")\"");
+			ps.setInt(1, employee.getId());
+			ps.setString(2, employee.getName());
+			ps.setString(3, employee.getGander());
+			ps.setInt(4, employee.getSalery());
 			
-			System.out.println(String.format(INSERT_QUERY, employee.getId(),employee.getName(),employee.getGander(),employee.getSalery()));
+			ps.executeUpdate();
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -108,9 +111,12 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	
 	@Override
 	public void  printEmployeeByName(String name)throws SQLException {
-		Statement statemenet = connection.createStatement();
-		 ResultSet resultset = statemenet.executeQuery("SELECT * FROM DUCAT.EMPLOYEE WHERE NAME = '"+name+"'");
-		 System.err.println("SELECT * FROM DUCAT.EMPLOYEE WHERE NAME = '"+name+"'");
+		PreparedStatement ps = connection.prepareStatement("SELECT * FROM DUCAT.EMPLOYEE WHERE NAME = ?");
+		 System.err.println("SELECT * FROM DUCAT.EMPLOYEE WHERE NAME = ?");
+		 
+		 ps.setString(1, name);
+		 
+		 ResultSet resultset = ps.executeQuery();
 		 
 		  while (resultset.next()) {
 			  System.out.println("Id = "+resultset.getInt(1)+"\tName = "+resultset.getString(2)+"\tGander = "+resultset.getString(3)+"\tSalery = "+resultset.getInt(4));
