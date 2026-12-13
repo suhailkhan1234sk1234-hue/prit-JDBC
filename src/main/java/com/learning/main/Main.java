@@ -25,16 +25,18 @@ public class Main {
 		
 			// DriverManager.getConnection("jdbc:mysql://localhost:3306/ducat","root","root").createStatement().executeUpdate("insert into employee(id, name, gander, selary) values(12,'virat','male',5000)");
 		
-				Employee e = new Employee(13,"nizamudden","male",55000);
+				Employee e = new Employee(14,"nizamudden","male",55000);
 				EmployeeDao edao = new EmployeeDaoImpl();
 				edao.saveEmployee(e);
 				//edao.updateEmployee(e);
 				//edao.deleteEmployee(13);
-				edao.printlAllEmployee();
+				//edao.printlAllEmployee();
 				//System.err.println(edao.getEmployeeById(10));
 				
 				//SQL INJECTION
 				//edao.printEmployeeByName("jchfg ' or '1=1");
+				
+				System.out.println(edao.getAllEmloyee());
 				
 			System.out.println("Contes..............?");
 	}

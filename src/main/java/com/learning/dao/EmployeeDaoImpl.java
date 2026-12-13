@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.learning.entity.Employee;
@@ -89,9 +90,23 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	}
 
 	@Override
-	public List<Employee> getAllEmloyee() {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Employee> getAllEmloyee() throws SQLException{
+		
+		Statement statemenet = connection.createStatement();
+		 ResultSet resultset = statemenet.executeQuery("SELECT * FROM DUCAT.EMPLOYEE");
+		 System.err.println("SELECT * FROM DUCAT.EMPLOYEE");
+		 List<Employee> emps = new ArrayList();
+		 
+		while( resultset.next()) {
+		 Employee e = new  Employee();
+		 e.setId(resultset.getInt(1));
+		 e.setName(resultset.getString(2));
+		 e.setGander(resultset.getString(3));
+		 e.setSalery(resultset.getInt(4));
+		 emps.add(e);
+		}
+		
+		return emps;
 	}
 
 	@Override
