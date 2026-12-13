@@ -32,7 +32,8 @@ public class Main {
 				//edao.deleteEmployee(13);
 				//edao.printlAllEmployee();
 				
-				System.err.println(edao.getEmployeeById(10));
+				//System.err.println(edao.getEmployeeById(10));
+				edao.printEmployeeByName("jchfg ' or '1=1");
 				
 			System.out.println("Contes..............?");
 	}

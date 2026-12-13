@@ -106,6 +106,18 @@ public class EmployeeDaoImpl implements EmployeeDao {
 		return e;
 	}
 	
+	@Override
+	public void  printEmployeeByName(String name)throws SQLException {
+		Statement statemenet = connection.createStatement();
+		 ResultSet resultset = statemenet.executeQuery("SELECT * FROM DUCAT.EMPLOYEE WHERE NAME = '"+name+"'");
+		 System.err.println("SELECT * FROM DUCAT.EMPLOYEE WHERE NAME = '"+name+"'");
+		 
+		  while (resultset.next()) {
+			  System.out.println("Id = "+resultset.getInt(1)+"\tName = "+resultset.getString(2)+"\tGander = "+resultset.getString(3)+"\tSalery = "+resultset.getInt(4));
+		  }
+			
+	}
+	
 	
 
 }
